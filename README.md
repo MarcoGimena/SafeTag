@@ -30,13 +30,7 @@ SafeTag is a browser-based prototype for a smart keychain and lost-item recovery
    npm run dev
    ```
 
-## Firebase setup
 
-1. Create a Firebase project at https://console.firebase.google.com.
-2. Enable Authentication and choose Email/Password sign-in.
-3. Create a Firestore database and deploy the rules in `firestore.rules`.
-4. Add your web app configuration to `.env`.
-5. Keep secret values in local environment files only and never commit them to source control.
 
 ## BLE configuration
 
