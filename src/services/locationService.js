@@ -1,0 +1,42 @@
+export const getCurrentLocation = () => {
+  return new Promise((resolve, reject) => {
+    if (!('geolocation' in navigator)) {
+      reject(new Error('Your browser does not support the Geolocation API.'))
+      return
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        resolve({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          accuracy: position.coords.accuracy,
+          timestamp: new Date(position.timestamp).toISOString(),
+        })
+      },
+      (error) => {
+        reject(new Error(error.message || 'Location permission was denied or unavailable.'))
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 60000,
+      },
+    )
+  })
+}
+
+export const formatLocationText = (location) => {
+  if (!location) return 'No location recorded yet.'
+
+  return `${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}`
+}
+
+export const formatTimestamp = (value) => {
+  if (!value) return 'Not available'
+
+  return new Date(value).toLocaleString([], {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  })
+}
