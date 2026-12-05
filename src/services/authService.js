@@ -231,7 +231,7 @@ export const authService = {
     }
 
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-      redirectTo: `${window.location.origin}/login`,
+      redirectTo: `${window.location.origin}/reset-password`,
     })
 
     if (error) throw new Error(friendlyAuthError(error))

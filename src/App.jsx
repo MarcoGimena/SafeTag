@@ -17,6 +17,7 @@ const PublicProfile = lazy(() => import('./pages/PublicProfile'))
 const EmergencyContacts = lazy(() => import('./pages/EmergencyContacts'))
 const Settings = lazy(() => import('./pages/Settings'))
 const MySafeTag = lazy(() => import('./pages/MySafeTag'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
 
 const routeFallback = (
   <div className="page-shell">
@@ -185,6 +186,7 @@ function App() {
               }
             />
             <Route path="/profile/:publicId" element={<PublicProfile />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
