@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { buzzSafeTag, connectToSafeTag, disconnectSafeTag } from '../services/bleService'
-import { formatTimestamp } from '../services/locationService'
+import { formatTimestamp, getDemoLocation } from '../services/locationService'
+import { appendLocationHistory, readLocationHistory } from '../services/profileService'
 import { BLE_CONFIG, getProximityZone } from '../config/bleConfig'
 
 export default function DeviceTracking({
@@ -9,6 +10,7 @@ export default function DeviceTracking({
   setConnectedDevice,
   setBleStatus,
   bleStatus,
+  setLocationHistory,
 }) {
   const [device, setDevice] = useState(connectedDevice || null)
   const [error, setError] = useState('')
@@ -80,6 +82,11 @@ export default function DeviceTracking({
       setConnectedDevice(next)
       setBleStatus(next.status)
       setLastDetected(new Date().toISOString())
+
+      const location = getDemoLocation()
+      appendLocationHistory(location)
+        .then((history) => setLocationHistory(history))
+        .catch(() => setLocationHistory(readLocationHistory()))
     } catch (err) {
       setError(err.message || 'Device connection failed.')
       setBleStatus('Disconnected')

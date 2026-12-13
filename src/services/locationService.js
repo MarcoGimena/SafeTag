@@ -1,3 +1,14 @@
+export const DEMO_LOCATION = {
+  latitude: 10.296677028044439,
+  longitude: 123.90720675032229,
+  accuracy: 5,
+}
+
+export const getDemoLocation = () => ({
+  ...DEMO_LOCATION,
+  timestamp: new Date().toISOString(),
+})
+
 export const getCurrentLocation = () => {
   return new Promise((resolve, reject) => {
     if (!('geolocation' in navigator)) {

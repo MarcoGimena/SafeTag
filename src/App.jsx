@@ -3,7 +3,8 @@ import { Suspense, lazy, useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import { authService } from './services/authService'
-import { readLocationHistory } from './services/profileService'
+import { readLocationHistory, writeJSON } from './services/profileService'
+import { getDemoLocation } from './services/locationService'
 import { supabase } from './supabase'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -30,9 +31,16 @@ const routeFallback = (
 function App() {
   const [user, setUser] = useState(() => authService.getCurrentUser())
   const [profile, setProfile] = useState(() => authService.getUserProfile())
-  const [locationHistory, setLocationHistory] = useState(() => readLocationHistory())
+  const [locationHistory, setLocationHistory] = useState(() => {
+    const storedHistory = readLocationHistory()
+    return storedHistory.length ? storedHistory : [getDemoLocation()]
+  })
   const [bleStatus, setBleStatus] = useState(profile?.bleStatus || 'Disconnected')
   const [connectedBleDevice, setConnectedBleDevice] = useState(null)
+
+  useEffect(() => {
+    writeJSON('safetag-location-history', locationHistory)
+  }, [locationHistory])
 
   useEffect(() => {
     let active = true
