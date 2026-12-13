@@ -1,3 +1,13 @@
+import L from 'leaflet'
+
+export const safeTagMarkerIcon = L.divIcon({
+  className: 'safe-tag-marker-icon',
+  html: '<span class="safe-tag-pin" aria-hidden="true"></span>',
+  iconSize: [36, 46],
+  iconAnchor: [18, 46],
+  popupAnchor: [0, -42],
+})
+
 export const DEMO_LOCATION = {
   latitude: 10.296677028044439,
   longitude: 123.90720675032229,
@@ -51,3 +61,11 @@ export const formatTimestamp = (value) => {
     timeStyle: 'short',
   })
 }
+
+export const redPinMarkerIcon = L.divIcon({
+  className: 'red-pin-marker-icon',
+  html: '<span class="red-pin" aria-hidden="true"></span>',
+  iconSize: [36, 46],
+  iconAnchor: [18, 46],
+  popupAnchor: [0, -42],
+})

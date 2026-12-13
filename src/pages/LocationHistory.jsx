@@ -1,5 +1,5 @@
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
-import { formatLocationText, formatTimestamp } from '../services/locationService'
+import { formatLocationText, formatTimestamp, safeTagMarkerIcon } from '../services/locationService'
 
 export default function LocationHistory({ locationHistory }) {
   return (
@@ -25,7 +25,11 @@ export default function LocationHistory({ locationHistory }) {
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
                 {locationHistory.map((item, index) => (
-                  <Marker key={`${item.timestamp}-${index}`} position={[item.latitude, item.longitude]}>
+                  <Marker
+                    key={`${item.timestamp}-${index}`}
+                    position={[item.latitude, item.longitude]}
+                    icon={safeTagMarkerIcon}
+                  >
                     <Popup>
                       <strong>{formatTimestamp(item.timestamp)}</strong>
                       <div>{formatLocationText(item)}</div>

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
-import { formatLocationText, formatTimestamp } from '../services/locationService'
+import { formatLocationText, formatTimestamp, safeTagMarkerIcon } from '../services/locationService'
 
 export default function Dashboard({ profile, locationHistory, bleStatus, deviceName }) {
   const lastLocation = locationHistory?.[0]
@@ -74,7 +74,10 @@ export default function Dashboard({ profile, locationHistory, bleStatus, deviceN
                 attribution='&copy; OpenStreetMap contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               />
-              <Marker position={[lastLocation.latitude, lastLocation.longitude]}>
+              <Marker
+                position={[lastLocation.latitude, lastLocation.longitude]}
+                icon={safeTagMarkerIcon}
+              >
                 <Popup>
                   <strong>Last detected location</strong>
                   <div>{formatTimestamp(lastLocation.timestamp)}</div>
